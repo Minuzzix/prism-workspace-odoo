@@ -745,7 +745,9 @@ html.o_prism_workspace_open body {
     justify-content: center;
     padding: 24px;
     position: absolute;
-    z-index: 5;
+    /* Keep the appearance dialog above the launcher header and profile menu.
+       The header deliberately has its own stacking context for dropdowns. */
+    z-index: 2000;
 }
 
 .o_prism_theme_panel {
