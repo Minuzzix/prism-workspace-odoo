@@ -1,0 +1,107 @@
+.o_prism_module_features {
+    display: grid;
+    gap: 18px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 22px 0 12px;
+}
+
+.o_prism_module_feature {
+    align-items: flex-start;
+    background: linear-gradient(145deg, rgba(118, 103, 220, 0.1), rgba(67, 190, 204, 0.07));
+    border: 1px solid rgba(104, 91, 188, 0.14);
+    border-radius: 18px;
+    display: flex;
+    gap: 16px;
+    min-height: 130px;
+    padding: 22px;
+
+    h3 {
+        color: var(--o-main-text-color);
+        font-size: 18px;
+        margin: 2px 0 7px;
+    }
+
+    p {
+        color: var(--o-main-color-muted);
+        line-height: 1.55;
+        margin: 0;
+    }
+}
+
+.o_prism_description {
+    color: var(--o-main-text-color, #20283f);
+
+    .o_prism_description_title,
+    .o_prism_description_lead,
+    .o_prism_description_feature_title {
+        color: var(--o-main-text-color, #20283f) !important;
+    }
+
+    .o_prism_description_intro,
+    .o_prism_description_feature_text {
+        color: var(--o-main-color-muted, #667085) !important;
+    }
+
+    .o_prism_description_card {
+        background: rgba(255, 255, 255, 0.82) !important;
+        border: 1px solid rgba(91, 78, 174, 0.12);
+    }
+}
+
+.o_prism_module_feature_icon {
+    align-items: center;
+    background: linear-gradient(145deg, #7564dc, #35b8c7);
+    border-radius: 14px;
+    box-shadow: 0 9px 22px rgba(77, 71, 154, 0.2);
+    color: #fff;
+    display: flex;
+    flex: 0 0 46px;
+    font-size: 19px;
+    height: 46px;
+    justify-content: center;
+}
+
+html[data-prism-theme="dark"] .o_web_client {
+    .o_prism_module_feature {
+        background: linear-gradient(145deg, rgba(51, 64, 112, 0.92), rgba(31, 51, 91, 0.9));
+        border-color: rgba(205, 215, 244, 0.14);
+
+        h3 {
+            color: #f4f7ff !important;
+        }
+
+        p {
+            color: #bec9e4 !important;
+        }
+    }
+
+    .o_prism_description {
+        color: #e7ecfb !important;
+
+        .o_prism_description_title,
+        .o_prism_description_lead,
+        .o_prism_description_feature_title {
+            color: #f4f7ff !important;
+            opacity: 1 !important;
+        }
+
+        .o_prism_description_intro,
+        .o_prism_description_feature_text {
+            color: #bec9e4 !important;
+            opacity: 1 !important;
+        }
+
+        .o_prism_description_card,
+        .bg-white {
+            background: linear-gradient(145deg, rgba(51, 64, 112, 0.92), rgba(31, 51, 91, 0.9)) !important;
+            border-color: rgba(205, 215, 244, 0.14) !important;
+            color: #e7ecfb !important;
+        }
+    }
+}
+
+@media (max-width: 767px) {
+    .o_prism_module_features {
+        grid-template-columns: 1fr;
+    }
+}

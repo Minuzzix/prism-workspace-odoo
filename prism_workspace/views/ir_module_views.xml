@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="module_form_prism_features" model="ir.ui.view">
+        <field name="name">ir.module.module.form.prism.features</field>
+        <field name="model">ir.module.module</field>
+        <field name="inherit_id" ref="base.module_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='installed_features']/group[1]" position="before">
+                <div class="o_prism_module_features" invisible="name != 'prism_workspace'">
+                    <div class="o_prism_module_feature">
+                        <span class="o_prism_module_feature_icon"><i class="fa fa-th-large" title="Application launcher"/></span>
+                        <div>
+                            <h3>Unified App Launcher</h3>
+                            <p>Search, open, and revisit Odoo applications from one focused workspace.</p>
+                        </div>
+                    </div>
+                    <div class="o_prism_module_feature">
+                        <span class="o_prism_module_feature_icon"><i class="fa fa-adjust" title="Appearance themes"/></span>
+                        <div>
+                            <h3>Adaptive Appearance</h3>
+                            <p>Light, dark, and system-aware themes with consistent readability.</p>
+                        </div>
+                    </div>
+                    <div class="o_prism_module_feature">
+                        <span class="o_prism_module_feature_icon"><i class="fa fa-bolt" title="Efficient navigation"/></span>
+                        <div>
+                            <h3>Efficient Navigation</h3>
+                            <p>Recent applications, keyboard search, and direct profile access.</p>
+                        </div>
+                    </div>
+                    <div class="o_prism_module_feature">
+                        <span class="o_prism_module_feature_icon"><i class="fa fa-mobile" title="Responsive interface"/></span>
+                        <div>
+                            <h3>Responsive Interface</h3>
+                            <p>Optimized layouts for desktop, tablet, and mobile screens.</p>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+            <xpath expr="//page[@name='installed_features']/group[1]" position="attributes">
+                <attribute name="invisible">name == 'prism_workspace'</attribute>
+            </xpath>
+            <xpath expr="//page[@name='installed_features']/group[2]" position="attributes">
+                <attribute name="invisible">name == 'prism_workspace'</attribute>
+            </xpath>
+            <xpath expr="//page[@name='installed_features']/group[3]" position="attributes">
+                <attribute name="invisible">name == 'prism_workspace'</attribute>
+            </xpath>
+            <xpath expr="//page[@name='installed_features']/field[@name='menus_by_module']" position="attributes">
+                <attribute name="invisible">name == 'prism_workspace'</attribute>
+            </xpath>
+            <xpath expr="//page[@name='installed_features']/field[@name='views_by_module']" position="attributes">
+                <attribute name="invisible">name == 'prism_workspace'</attribute>
+            </xpath>
+            <xpath expr="//page[@name='installed_features']/field[@name='reports_by_module']" position="attributes">
+                <attribute name="invisible">name == 'prism_workspace'</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

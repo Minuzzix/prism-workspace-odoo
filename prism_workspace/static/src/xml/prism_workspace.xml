@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="prism_workspace.PrismWorkspace">
+        <div t-if="state.isOpen"
+             class="o_prism_workspace"
+             role="dialog"
+             aria-modal="true"
+             aria-label="Application workspace"
+             t-on-click="onBackdropClick">
+            <div class="o_prism_aurora" aria-hidden="true">
+                <span class="o_prism_orb o_prism_orb_one"></span>
+                <span class="o_prism_orb o_prism_orb_two"></span>
+                <span class="o_prism_orb o_prism_orb_three"></span>
+            </div>
+
+            <div class="o_prism_shell">
+                <aside class="o_prism_rail" aria-label="Workspace navigation">
+                    <div class="o_prism_brand" title="Prism Workspace" aria-label="Prism Workspace">
+                        <img src="/prism_workspace/static/description/icon.svg" alt="Prism Workspace"/>
+                    </div>
+                    <nav class="o_prism_rail_nav">
+                        <button t-att-class="{ active: !state.isThemePanelOpen }" type="button" title="Applications" t-on-click="goHome">
+                            <i class="oi oi-apps"></i><span>Apps</span>
+                        </button>
+                        <button type="button" title="Search" t-on-click="focusSearch">
+                            <i class="oi oi-search"></i><span>Search</span>
+                        </button>
+                        <button t-att-class="{ active: state.isThemePanelOpen }"
+                                type="button"
+                                title="Appearance settings"
+                                t-on-click="toggleThemeSettings">
+                            <i class="fa fa-adjust"></i><span>Theme</span>
+                        </button>
+                        <button type="button" title="Close workspace" t-on-click="close">
+                            <i class="oi oi-close"></i><span>Close</span>
+                        </button>
+                    </nav>
+                    <button class="o_prism_rail_logout"
+                            type="button"
+                            title="Log out"
+                            aria-label="Log out"
+                            t-on-click="logout">
+                        <i class="fa fa-sign-out"></i><span>Logout</span>
+                    </button>
+                </aside>
+
+                <main class="o_prism_main">
+                    <header class="o_prism_topbar o_prism_glass">
+                        <div class="o_prism_welcome">
+                            <span class="o_prism_eyebrow" t-esc="companyName"></span>
+                            <strong><t t-esc="greeting"/>, <t t-esc="firstName"/></strong>
+                        </div>
+                        <label class="o_prism_search">
+                            <i class="oi oi-search" aria-hidden="true"></i>
+                            <input t-model="state.query"
+                                   t-ref="searchInput"
+                                   t-on-keydown="onSearchKeydown"
+                                   type="search"
+                                   autocomplete="off"
+                                   placeholder="Search your applications…"
+                                   aria-label="Search applications"/>
+                            <button t-if="state.query" type="button" title="Clear search" t-on-click="clearSearch">
+                                <i class="oi oi-close"></i>
+                            </button>
+                            <kbd>Ctrl / ⌘ K</kbd>
+                        </label>
+                        <div class="o_prism_profile" title="Profile and account menu">
+                            <button class="o_prism_profile_trigger"
+                                    type="button"
+                                    aria-label="Open profile menu"
+                                    t-att-aria-expanded="state.isProfileMenuOpen"
+                                    t-on-click.stop="toggleProfileMenu">
+                                <img t-att-src="avatarUrl" t-att-alt="user.name"/>
+                            </button>
+                            <div t-if="state.isProfileMenuOpen"
+                                 class="o_prism_profile_menu"
+                                 role="menu"
+                                 t-on-click.stop="">
+                                <t t-foreach="userMenuElements" t-as="element" t-key="element_index">
+                                    <t t-if="!element.hide">
+                                        <button t-if="element.type == 'item' || element.type == 'switch'"
+                                                type="button"
+                                                role="menuitem"
+                                                t-att-data-menu="element.id"
+                                                t-on-click="() => this.selectUserMenuItem(element)">
+                                            <t t-out="element.description"/>
+                                            <i t-if="element.type == 'switch' and element.isChecked" class="fa fa-check"/>
+                                        </button>
+                                        <div t-if="element.type == 'separator'" role="separator" class="o_prism_profile_separator"/>
+                                    </t>
+                                </t>
+                            </div>
+                        </div>
+                    </header>
+
+                    <div class="o_prism_content">
+                        <section class="o_prism_apps_section">
+                            <div class="o_prism_section_heading">
+                                <div>
+                                    <span class="o_prism_eyebrow">PRISM WORKSPACE</span>
+                                    <h1>Your applications</h1>
+                                </div>
+                                <span class="o_prism_app_count">
+                                    <t t-esc="filteredApps.length"/> available
+                                </span>
+                            </div>
+
+                            <div t-if="filteredApps.length" class="o_prism_app_grid">
+                                <button t-foreach="filteredApps"
+                                        t-as="app"
+                                        t-key="app.id"
+                                        type="button"
+                                        class="o_prism_app_card o_prism_glass"
+                                        t-att-style="getAppStyle(app_index)"
+                                        t-att-title="app.name"
+                                        t-on-click="() => this.openApp(app)">
+                                    <span class="o_prism_app_icon">
+                                        <img t-if="app.webIconData" t-att-src="app.webIconData" t-att-alt="app.name"/>
+                                        <span t-else="" class="o_prism_app_initial" t-esc="getAppInitial(app)"></span>
+                                    </span>
+                                    <span class="o_prism_app_name" t-esc="app.name"></span>
+                                    <span class="o_prism_app_action">
+                                        Open <i class="oi oi-chevron-right"></i>
+                                    </span>
+                                </button>
+                            </div>
+                            <div t-else="" class="o_prism_empty o_prism_glass">
+                                <i class="oi oi-search"></i>
+                                <h2>No matching applications</h2>
+                                <p>Try a different search term.</p>
+                                <button type="button" t-on-click="clearSearch">Clear search</button>
+                            </div>
+                        </section>
+
+                        <aside class="o_prism_today o_prism_glass">
+                            <div class="o_prism_today_header">
+                                <span class="o_prism_eyebrow">TODAY</span>
+                                <span class="o_prism_live_dot"></span>
+                            </div>
+                            <strong class="o_prism_time" t-esc="formattedTime"></strong>
+                            <p class="o_prism_date" t-esc="formattedDate"></p>
+
+                            <div class="o_prism_divider"></div>
+
+                            <div class="o_prism_quick_title">
+                                <span>Recently opened</span>
+                                <small>Latest 6 apps</small>
+                            </div>
+                            <div class="o_prism_quick_apps">
+                                <button t-foreach="recentApps"
+                                        t-as="app"
+                                        t-key="app.id"
+                                        type="button"
+                                        t-att-title="app.name"
+                                        t-att-style="getAppStyle(app_index)"
+                                        t-on-click="() => this.openApp(app)">
+                                    <span class="o_prism_quick_icon">
+                                        <img t-if="app.webIconData" t-att-src="app.webIconData" t-att-alt="app.name"/>
+                                        <span t-else="" t-esc="getAppInitial(app)"></span>
+                                    </span>
+                                    <span t-esc="app.name"></span>
+                                </button>
+                            </div>
+
+                        </aside>
+                    </div>
+
+                    <footer class="o_prism_footer">
+                        <span><t t-esc="apps.length"/> applications</span>
+                        <span class="o_prism_footer_dot"></span>
+                        <span><t t-esc="recentApps.length"/> ready in Recent</span>
+                        <span class="o_prism_footer_dot"></span>
+                        <span>Ctrl / ⌘ K to search</span>
+                    </footer>
+                </main>
+            </div>
+
+            <div t-if="state.isThemePanelOpen" class="o_prism_theme_overlay" t-on-click="closeThemeSettings">
+                <section class="o_prism_theme_panel o_prism_glass"
+                         role="dialog"
+                         aria-modal="true"
+                         aria-labelledby="prism-theme-title"
+                         t-on-click.stop="">
+                    <div class="o_prism_theme_header">
+                        <div>
+                            <span class="o_prism_eyebrow">APPEARANCE</span>
+                            <h2 id="prism-theme-title">Choose your theme</h2>
+                            <p>Change the launcher and every Odoo workspace screen.</p>
+                        </div>
+                        <button type="button" title="Close appearance settings" t-on-click="closeThemeSettings">
+                            <i class="oi oi-close"></i>
+                        </button>
+                    </div>
+
+                    <div class="o_prism_theme_choices" role="radiogroup" aria-label="Theme mode">
+                        <button type="button"
+                                role="radio"
+                                t-att-aria-checked="state.themeMode === 'light'"
+                                t-att-class="{ active: state.themeMode === 'light' }"
+                                t-on-click="() => this.setThemeMode('light')">
+                            <span class="o_prism_theme_preview o_prism_theme_preview_light">
+                                <i></i><i></i><i></i>
+                            </span>
+                            <span><strong>Light</strong><small>Bright glass workspace</small></span>
+                            <i class="fa fa-check"></i>
+                        </button>
+                        <button type="button"
+                                role="radio"
+                                t-att-aria-checked="state.themeMode === 'dark'"
+                                t-att-class="{ active: state.themeMode === 'dark' }"
+                                t-on-click="() => this.setThemeMode('dark')">
+                            <span class="o_prism_theme_preview o_prism_theme_preview_dark">
+                                <i></i><i></i><i></i>
+                            </span>
+                            <span><strong>Dark</strong><small>Deep navy aurora</small></span>
+                            <i class="fa fa-check"></i>
+                        </button>
+                        <button type="button"
+                                role="radio"
+                                t-att-aria-checked="state.themeMode === 'system'"
+                                t-att-class="{ active: state.themeMode === 'system' }"
+                                t-on-click="() => this.setThemeMode('system')">
+                            <span class="o_prism_theme_preview o_prism_theme_preview_system">
+                                <i></i><i></i><i></i>
+                            </span>
+                            <span><strong>System</strong><small>Follow your device appearance</small></span>
+                            <i class="fa fa-check"></i>
+                        </button>
+                    </div>
+
+                    <div class="o_prism_theme_note">
+                        <i class="fa fa-magic"></i>
+                        <span>Your choice is saved automatically for this browser.</span>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </t>
+</templates>

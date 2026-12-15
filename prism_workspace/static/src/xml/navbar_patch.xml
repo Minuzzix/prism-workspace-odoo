@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="prism_workspace.NavBarAppsMenu"
+       t-inherit="web.NavBar.AppsMenu"
+       t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_navbar_apps_menu')]/Dropdown" position="replace">
+            <button class="o_prism_launcher_button"
+                    type="button"
+                    title="Open Prism Workspace"
+                    aria-label="Open application workspace"
+                    data-hotkey="h"
+                    t-on-click="openPrismWorkspace">
+                <span class="o_prism_launcher_mark" aria-hidden="true">
+                    <i></i><i></i><i></i><i></i>
+                </span>
+            </button>
+        </xpath>
+        <xpath expr="//a[hasclass('o_menu_toggle')]" position="attributes">
+            <attribute name="t-on-click.prevent">openPrismWorkspace</attribute>
+        </xpath>
+    </t>
+</templates>
