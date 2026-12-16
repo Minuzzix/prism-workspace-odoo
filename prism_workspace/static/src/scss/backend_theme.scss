@@ -291,13 +291,10 @@
     }
 
     .o_content {
-        backdrop-filter: blur(23px) saturate(122%);
-        -webkit-backdrop-filter: blur(23px) saturate(122%);
         background: linear-gradient(145deg, rgba(255, 255, 255, 0.72), rgba(247, 250, 255, 0.58));
         border: 1px solid rgba(255, 255, 255, 0.86);
         border-radius: var(--prism-page-radius);
         box-shadow: var(--prism-page-shadow), inset 0 1px 0 #fff;
-        overflow: hidden;
     }
 
     /* List views */
@@ -341,8 +338,7 @@
 
             tbody > tr {
                 --table-accent-bg: transparent;
-                filter: drop-shadow(0 4px 9px rgba(42, 49, 82, 0.035));
-                transition: filter 150ms ease, transform 150ms ease;
+                transition: background-color 150ms ease;
 
                 > th,
                 > td {
@@ -364,9 +360,6 @@
                 }
 
                 &:hover {
-                    filter: drop-shadow(0 7px 14px rgba(42, 49, 82, 0.09));
-                    transform: translateY(-1px);
-
                     > th,
                     > td {
                         background: rgba(255, 255, 255, 0.88);
@@ -558,7 +551,9 @@
         border: 1px solid rgba(255, 255, 255, 0.95);
         border-radius: 16px;
         box-shadow: 0 18px 48px rgba(31, 38, 73, 0.16);
-        overflow: hidden;
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior: contain;
 
         .dropdown-item {
             border-radius: 9px;
@@ -771,6 +766,7 @@ html[data-prism-theme="dark"] .o_web_client {
     }
 
     .btn {
+        background-image: none;
         border-color: rgba(198, 207, 239, 0.14);
         box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 3px 9px rgba(2, 7, 27, 0.2);
     }
@@ -818,8 +814,6 @@ html[data-prism-theme="dark"] .o_web_client {
             }
 
             tbody > tr {
-                filter: drop-shadow(0 5px 10px rgba(2, 7, 27, 0.14));
-
                 > th,
                 > td {
                     background: rgba(38, 49, 92, 0.72);
@@ -1708,13 +1702,1052 @@ html[data-prism-theme="dark"] .o_web_client {
     }
 }
 
+html[data-prism-theme="dark"] {
+    --body-color: #dfe6f8;
+    --body-bg: #111b3d;
+    --border-color: rgba(196, 207, 239, 0.14);
+    --link-color: #8bd9e8;
+    --emphasis-color: #f5f7ff;
+    --headings-color: #f4f6ff;
+    --secondary-color: #aab5d1;
+    --tertiary-bg: rgba(40, 52, 96, 0.88);
+    --gray-100: rgba(28, 39, 79, 0.92);
+    --gray-200: rgba(40, 52, 96, 0.94);
+    --gray-300: rgba(54, 67, 118, 0.96);
+    --o-view-background-color: rgba(22, 33, 72, 0.92);
+    --bs-body-color: #dfe6f8;
+    --bs-body-bg: #111b3d;
+    --bs-heading-color: #f4f6ff;
+    --bs-border-color: rgba(196, 207, 239, 0.14);
+    --bs-link-color: #8bd9e8;
+    --bs-emphasis-color: #f5f7ff;
+    --bs-secondary-color: #aab5d1;
+    --bs-tertiary-bg: rgba(40, 52, 96, 0.88);
+    --bs-primary-bg-subtle: rgba(139, 124, 240, 0.24);
+    --bs-secondary-bg-subtle: rgba(45, 57, 103, 0.85);
+    --mail-Discuss-coreBgColor: rgba(19, 30, 66, 0.92);
+    --mail-DiscussSidebar-itemActiveBgColor: rgba(139, 124, 240, 0.26);
+    --mail-DiscussSidebar-itemActiveOutlineColor: rgba(169, 151, 255, 0.36);
+    --mail-DiscussNotificationSettings-btnSelectedBg: rgba(139, 124, 240, 0.3);
+    --mail-MessagingMenu-bg: rgba(25, 36, 75, 0.97);
+    --mail-Composer-bg: rgba(14, 23, 55, 0.86);
+    --mail-ChatWindow-commandHoverColor: #fff;
+    --mail-Message-actionIconHoveredColor: #fff;
+    --FileViewer-toolbarBgColor: rgba(27, 38, 77, 0.96);
+    --EmojiPicker-active: rgba(139, 124, 240, 0.3);
+}
+
+/* Systemic Dark Mode Foundation for Odoo 18 utilities, surfaces, typography,
+ * empty states, overlays, systray menus, pickers and core views.
+ * Excludes .o-spreadsheet canvases so spreadsheet grids/charts remain crisp. */
 html[data-prism-theme="dark"] body {
+    color: #dfe6f8;
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    .h1,
+    .h2,
+    .h3,
+    .h4,
+    .h5,
+    .h6 {
+        color: #f4f6ff;
+    }
+
+    input::placeholder,
+    textarea::placeholder,
+    .o_input::placeholder,
+    .form-control::placeholder {
+        color: #99a6c8 !important;
+        opacity: 1;
+    }
+
+    /* Bootstrap & Odoo surface utility overrides (full design-token coverage
+       for all core & third-party Odoo 18 modules). */
+    .bg-view,
+    .bg-white,
+    .bg-white-25,
+    .bg-white-50,
+    .bg-white-75,
+    .bg-white-85,
+    .bg-body,
+    .text-bg-view {
+        background-color: rgba(24, 35, 74, 0.92) !important;
+        color: #e2e8f9 !important;
+    }
+
+    .bg-light:not(.badge):not(.btn),
+    .bg-100:not(.badge):not(.btn),
+    .bg-body-tertiary,
+    .bg-light-subtle,
+    .text-bg-light:not(.badge),
+    .text-bg-100:not(.badge) {
+        background-color: rgba(32, 44, 86, 0.92) !important;
+        color: #e6ebfb !important;
+    }
+
+    .bg-secondary:not(.badge):not(.btn),
+    .bg-200:not(.badge):not(.btn),
+    .bg-300:not(.badge):not(.btn),
+    .bg-400:not(.badge):not(.btn),
+    .bg-body-secondary,
+    .bg-secondary-subtle,
+    .text-bg-secondary:not(.badge),
+    .text-bg-200:not(.badge),
+    .text-bg-300:not(.badge) {
+        background-color: rgba(38, 50, 94, 0.92) !important;
+        color: #e6ebfb !important;
+    }
+
+    .bg-primary-subtle {
+        background-color: rgba(139, 124, 240, 0.26) !important;
+        color: #f4f6ff !important;
+    }
+
+    .bg-info-subtle {
+        background-color: rgba(32, 92, 126, 0.42) !important;
+        color: #d6f5ff !important;
+    }
+
+    .bg-success-subtle {
+        background-color: rgba(26, 86, 68, 0.42) !important;
+        color: #cffae4 !important;
+    }
+
+    .bg-warning-subtle {
+        background-color: rgba(102, 74, 26, 0.44) !important;
+        color: #ffecad !important;
+    }
+
+    .bg-danger-subtle {
+        background-color: rgba(108, 34, 56, 0.44) !important;
+        color: #ffd4df !important;
+    }
+
+    /* All Bootstrap Alert variants in dark mode */
+    .alert-light,
+    .alert-secondary {
+        background-color: rgba(36, 48, 92, 0.94) !important;
+        border-color: rgba(196, 207, 239, 0.18) !important;
+        color: #e6ebfb !important;
+    }
+
+    .alert-primary {
+        background-color: rgba(48, 42, 108, 0.94) !important;
+        border-color: rgba(169, 151, 255, 0.34) !important;
+        color: #ece6ff !important;
+    }
+
+    .alert-info {
+        background-color: rgba(22, 62, 92, 0.94) !important;
+        border-color: rgba(110, 226, 245, 0.3) !important;
+        color: #d6f5ff !important;
+    }
+
+    .alert-success {
+        background-color: rgba(22, 68, 58, 0.94) !important;
+        border-color: rgba(107, 230, 168, 0.3) !important;
+        color: #d4fce8 !important;
+    }
+
+    .alert-warning {
+        background-color: rgba(82, 58, 22, 0.94) !important;
+        border-color: rgba(255, 212, 102, 0.34) !important;
+        color: #ffefc0 !important;
+    }
+
+    .alert-danger {
+        background-color: rgba(88, 26, 48, 0.94) !important;
+        border-color: rgba(255, 143, 163, 0.34) !important;
+        color: #ffd8e2 !important;
+    }
+
+    /* All Bootstrap contextual table rows & list-group items */
+    .table-light,
+    .table-secondary,
+    .table-active,
+    .list-group-item-light,
+    .list-group-item-secondary {
+        --bs-table-bg: rgba(38, 50, 94, 0.88);
+        --bs-table-color: #e6ebfb;
+        background-color: rgba(38, 50, 94, 0.88) !important;
+        color: #e6ebfb !important;
+    }
+
+    .table-primary,
+    .list-group-item-primary {
+        --bs-table-bg: rgba(56, 48, 118, 0.86);
+        --bs-table-color: #f0ebff;
+        background-color: rgba(56, 48, 118, 0.86) !important;
+        color: #f0ebff !important;
+    }
+
+    .table-info,
+    .list-group-item-info {
+        --bs-table-bg: rgba(24, 68, 98, 0.86);
+        --bs-table-color: #d6f5ff;
+        background-color: rgba(24, 68, 98, 0.86) !important;
+        color: #d6f5ff !important;
+    }
+
+    .table-success,
+    .list-group-item-success {
+        --bs-table-bg: rgba(24, 72, 60, 0.86);
+        --bs-table-color: #d4fce8;
+        background-color: rgba(24, 72, 60, 0.86) !important;
+        color: #d4fce8 !important;
+    }
+
+    .table-warning,
+    .list-group-item-warning {
+        --bs-table-bg: rgba(86, 62, 24, 0.86);
+        --bs-table-color: #ffefc0;
+        background-color: rgba(86, 62, 24, 0.86) !important;
+        color: #ffefc0 !important;
+    }
+
+    .table-danger,
+    .list-group-item-danger {
+        --bs-table-bg: rgba(92, 28, 50, 0.86);
+        --bs-table-color: #ffd8e2;
+        background-color: rgba(92, 28, 50, 0.86) !important;
+        color: #ffd8e2 !important;
+    }
+
+    /* Bootstrap & Odoo dark-text utility overrides */
+    .text-dark,
+    .text-black,
+    .text-900 {
+        color: #f2f5ff !important;
+    }
+
+    .text-body,
+    .text-800 {
+        color: #e2e8f9 !important;
+    }
+
+    .text-700,
+    .text-secondary:not(.badge):not(.btn) {
+        color: #cfd8ef !important;
+    }
+
+    .text-600 {
+        color: #b6c1dc !important;
+    }
+
+    .text-500,
+    .text-muted,
+    .text-body-secondary,
+    .text-black-50 {
+        color: #b4bfd9 !important;
+    }
+
+    .text-action:not(.badge):not(.btn) {
+        color: #8bd9e8 !important;
+    }
+
+    /* Override inline Odoo brand-plum text (e.g. Payment Terms preview dates) */
+    [style*="#704A66" i],
+    [style*="#714B67" i] {
+        color: #c8b8ff !important;
+    }
+
+    /* High-contrast semantic text utilities on dark surfaces */
+    .text-danger:not(.badge):not(.btn) {
+        color: #ff8fa3 !important;
+    }
+
+    .text-info:not(.badge):not(.btn) {
+        color: #6ee2f5 !important;
+    }
+
+    .text-primary:not(.badge):not(.btn) {
+        color: #b8a8ff !important;
+    }
+
+    .text-success:not(.badge):not(.btn) {
+        color: #6be6a8 !important;
+    }
+
+    .text-warning:not(.badge):not(.btn) {
+        color: #ffd466 !important;
+    }
+
+    .badge.text-primary {
+        color: #c6b8ff !important;
+        border-color: rgba(184, 168, 255, 0.55) !important;
+    }
+
+    /* Preserve white canvas inside Spreadsheet Dashboards & Badges */
+    .o_spreadsheet_dashboard_action .o_renderer,
+    .o_spreadsheet_dashboard_action .o_renderer .o-spreadsheet,
+    .o_spreadsheet_dashboard_action .o_renderer .o-grid {
+        background-color: #fff !important;
+        color: #212529 !important;
+    }
+
+    .o_spreadsheet_dashboard_action .o_renderer {
+        .bg-white,
+        .bg-view {
+            background-color: #fff !important;
+            color: #212529 !important;
+        }
+
+        .text-dark,
+        .text-black,
+        .text-body,
+        .text-900,
+        .text-800,
+        .text-700 {
+            color: #212529 !important;
+        }
+
+        .text-muted,
+        .text-600 {
+            color: #6c757d !important;
+        }
+    }
+
+    .badge.text-bg-warning,
+    .badge.bg-warning,
+    .badge.text-bg-light,
+    .badge.bg-light,
+    .badge.text-dark {
+        color: #1c2233 !important;
+    }
+
+    /* Empty states / No-content help across all Odoo views */
+    .o_view_nocontent {
+        color: #cfd8ef !important;
+
+        .o_nocontent_help {
+            color: #cfd8ef !important;
+
+            p,
+            span,
+            div {
+                color: #b8c4df !important;
+            }
+
+            p:first-of-type,
+            .o_view_nocontent_smiling_face,
+            .o_view_nocontent_neutral_face,
+            .o_view_nocontent_empty_folder,
+            h1,
+            h2,
+            h3,
+            h4,
+            h5,
+            h6 {
+                color: #f4f6ff !important;
+            }
+
+            a {
+                color: #8bd9e8 !important;
+            }
+        }
+    }
+
+    /* Dashboard control-panel filters */
+    .o_spreadsheet_dashboard_action .o_control_panel {
+        .o-filter-value,
+        .o_filter_value_container {
+            color: #e6ebfb;
+
+            .o_input,
+            input,
+            .dropdown-toggle,
+            .o_multi_record_selector {
+                color: #eef2ff !important;
+            }
+
+            .o_input::placeholder,
+            input::placeholder {
+                color: #a3b1d4 !important;
+            }
+        }
+    }
+
+    /* Base Import (Import a File) */
+    .o_import_action {
+        color: #e2e8f9;
+
+        .o_import_data_sidepanel,
+        .o_import_data_content,
+        .o_import_data_content table {
+            background-color: rgba(20, 31, 68, 0.94) !important;
+            border-color: rgba(196, 207, 239, 0.14) !important;
+            color: #e2e8f9 !important;
+        }
+
+        .o_import_data_sidepanel {
+            h4,
+            label,
+            .form-check-label {
+                color: #eef2ff !important;
+            }
+
+            .truncate,
+            .fst-italic {
+                color: #cfd8ef !important;
+            }
+
+            select,
+            input:not([type="checkbox"]):not([type="radio"]) {
+                background-color: rgba(9, 17, 45, 0.65) !important;
+                border-color: rgba(196, 207, 239, 0.18) !important;
+                color: #eef2ff !important;
+            }
+        }
+
+        .o_import_data_content {
+            thead th {
+                color: #f0f3ff !important;
+                border-bottom-color: rgba(196, 207, 239, 0.16) !important;
+            }
+
+            tbody tr {
+                border-bottom-color: rgba(196, 207, 239, 0.12) !important;
+            }
+
+            .o_import_file_column_cell {
+                color: #eef2ff !important;
+            }
+
+            .o_import_preview {
+                color: #a8b5d4 !important;
+            }
+        }
+    }
+
+    /* SelectMenu dropdowns & sticky section headers */
+    .o_select_menu_toggler {
+        background-color: rgba(38, 50, 94, 0.9) !important;
+        border-color: rgba(196, 207, 239, 0.18) !important;
+        color: #eef2ff !important;
+    }
+
+    .o_select_menu_menu {
+        background-color: rgba(24, 35, 74, 0.99) !important;
+        border-color: rgba(196, 207, 239, 0.16) !important;
+        color: #e6ebfb !important;
+
+        .o_select_menu_sticky {
+            background-color: rgba(18, 28, 62, 0.99) !important;
+            border-bottom: 1px solid rgba(196, 207, 239, 0.14) !important;
+            color: #b8c4df !important;
+
+            &.o_select_menu_item.focus {
+                background: rgba(139, 124, 240, 0.28) !important;
+                color: #fff !important;
+            }
+        }
+
+        .o_select_menu_group {
+            color: #aab5d1 !important;
+        }
+
+        .o_select_menu_item {
+            color: #e6ebfb !important;
+
+            &:hover,
+            &.focus {
+                background-color: rgba(139, 124, 240, 0.26) !important;
+                color: #fff !important;
+            }
+        }
+
+        .o_select_active {
+            background-color: rgba(139, 124, 240, 0.42) !important;
+            color: #fff !important;
+        }
+
+        input {
+            background-color: rgba(9, 17, 45, 0.72) !important;
+            border-color: rgba(196, 207, 239, 0.18) !important;
+            color: #eef2ff !important;
+        }
+    }
+
+    /* Systray Company Switcher */
+    .o_switch_company_menu_items {
+        .o_switch_company_item {
+            background-color: transparent !important;
+            color: #e6ebfb !important;
+
+            &.alert-secondary {
+                background-color: rgba(45, 57, 103, 0.52) !important;
+                color: #f0f3ff !important;
+            }
+
+            .log_into {
+                background-color: transparent !important;
+                background-image: none !important;
+                box-shadow: none !important;
+                color: #e6ebfb !important;
+
+                &.bg-primary-subtle {
+                    background-color: rgba(139, 124, 240, 0.28) !important;
+                    color: #fff !important;
+                }
+            }
+
+            .company_label {
+                color: #e6ebfb !important;
+            }
+
+            .fa-square-o {
+                color: #aab5d1 !important;
+            }
+
+            .fa-check-square,
+            .text-primary {
+                color: #b3a4ff !important;
+            }
+
+            &:hover,
+            &.focus,
+            &.focus > * {
+                background-color: rgba(139, 124, 240, 0.22) !important;
+                color: #fff !important;
+
+                .company_label {
+                    color: #fff !important;
+                }
+            }
+        }
+    }
+
+    /* Systray Messaging Menu, Activity Menu & Chat Windows */
+    .o-mail-MessagingMenu,
+    .o-mail-ActivityMenu,
+    .o-mail-ChatWindow {
+        background-color: rgba(24, 35, 74, 0.98) !important;
+        border-color: rgba(196, 207, 239, 0.16) !important;
+        color: #e6ebfb !important;
+
+        .o-mail-MessagingMenu-header,
+        .o-mail-ChatWindow-header {
+            background-color: rgba(18, 28, 62, 0.98) !important;
+            border-color: rgba(196, 207, 239, 0.14) !important;
+            color: #f4f6ff !important;
+        }
+
+        .o-mail-MessagingMenu-navbar button {
+            background: transparent !important;
+            background-image: none !important;
+            box-shadow: none !important;
+            color: #c8d3ee !important;
+
+            &.o-active,
+            &:hover {
+                background-color: rgba(139, 124, 240, 0.26) !important;
+                color: #fff !important;
+            }
+        }
+
+        .o-mail-NotificationItem {
+            background-color: transparent !important;
+            color: #e2e8f9 !important;
+
+            &:hover,
+            &.o-active {
+                background-color: rgba(139, 124, 240, 0.22) !important;
+                color: #fff !important;
+            }
+        }
+    }
+
+    /* Command Palette (Ctrl+K) & DateTime Picker */
+    .o_command_palette {
+        background-color: rgba(24, 35, 74, 0.98) !important;
+        border-color: rgba(196, 207, 239, 0.16) !important;
+        color: #eef2ff !important;
+
+        .o_command_palette_search,
+        .o_command_palette_search input {
+            background-color: rgba(14, 23, 55, 0.85) !important;
+            border-color: rgba(196, 207, 239, 0.14) !important;
+            color: #eef2ff !important;
+        }
+
+        .o_command {
+            color: #e2e8f9 !important;
+
+            &.focused,
+            &:hover {
+                background-color: rgba(139, 124, 240, 0.26) !important;
+                color: #fff !important;
+            }
+        }
+    }
+
+    .o_datetime_picker {
+        background-color: rgba(24, 35, 74, 0.98) !important;
+        color: #e6ebfb !important;
+
+        .o_header_part,
+        .o_day_of_week_cell,
+        .o_date_item_cell {
+            color: #e2e8f9 !important;
+        }
+
+        .o_date_item_cell:hover {
+            background-color: rgba(139, 124, 240, 0.24) !important;
+            color: #fff !important;
+        }
+
+        .o_selected:not(.o_select_start):not(.o_select_end) {
+            background: rgba(108, 92, 231, 0.38) !important;
+            color: #fff !important;
+        }
+
+        .o_select_start,
+        .o_select_end {
+            background: transparent !important;
+            color: #fff !important;
+            font-weight: 700;
+
+            &::before {
+                background: #6c5ce7 !important;
+                box-shadow: inset 0 0 0 1px #c8beff !important;
+            }
+
+            &:not(.o_select_end)::after,
+            &:not(.o_select_start)::after {
+                background: rgba(108, 92, 231, 0.38) !important;
+            }
+
+            > * {
+                position: relative;
+                z-index: 2;
+            }
+        }
+
+        .o_current::before,
+        .o_highlighted::before {
+            box-shadow: inset 0 0 0 1px #b8a8ff !important;
+        }
+
+        .o_today:not(.o_selected) {
+            border-color: #9e8fff !important;
+            color: #fff !important;
+        }
+
+        .o_today.o_selected {
+            color: #fff !important;
+        }
+    }
+
+    /* Discuss message bubbles, cards, offline members, composer icons & popovers */
+    .o-mail-Message {
+        &.o-card {
+            background-color: rgba(32, 44, 86, 0.92) !important;
+            border-color: rgba(196, 207, 239, 0.14) !important;
+            color: #e6ebfb !important;
+        }
+
+        .o-mail-Message-date {
+            color: #b4bfd9 !important;
+            opacity: 0.9;
+        }
+
+        .o-mail-Message-body {
+            color: #e8edfc !important;
+        }
+
+        .o-mail-Message-bubble {
+            background-color: rgba(34, 46, 90, 0.92) !important;
+            border-color: rgba(196, 207, 239, 0.16) !important;
+            color: #eef2ff !important;
+
+            &.o-blue {
+                background-color: rgba(34, 58, 108, 0.94) !important;
+                border-color: rgba(110, 178, 245, 0.32) !important;
+                color: #eef2ff !important;
+
+                &.o-muted {
+                    background-color: rgba(28, 46, 86, 0.9) !important;
+                }
+            }
+
+            &.o-green {
+                background-color: rgba(24, 68, 66, 0.94) !important;
+                border-color: rgba(107, 230, 168, 0.3) !important;
+                color: #eef2ff !important;
+
+                &.o-muted {
+                    background-color: rgba(22, 54, 56, 0.9) !important;
+                }
+            }
+
+            &.o-orange {
+                background-color: rgba(82, 54, 34, 0.94) !important;
+                border-color: rgba(255, 212, 102, 0.3) !important;
+                color: #eef2ff !important;
+
+                &.o-muted {
+                    background-color: rgba(66, 44, 30, 0.9) !important;
+                }
+            }
+        }
+    }
+
+    .o-discuss-ChannelMember.o-offline {
+        opacity: 0.86;
+
+        .text-muted,
+        span,
+        div {
+            color: #b8c4e0 !important;
+        }
+    }
+
+    .o-mail-DiscussSidebarCategory-actions button,
+    .o-mail-Composer-actions button,
+    .o-mail-Composer-send {
+        color: #cfd8ef !important;
+        opacity: 0.9 !important;
+
+        &:hover {
+            color: #fff !important;
+            opacity: 1 !important;
+        }
+    }
+
+    .o-mail-NotificationSettings,
+    .o-mail-Popover,
+    .o_popover,
+    .popover {
+        --bs-popover-bg: rgba(20, 30, 66, 0.99);
+        --bs-popover-border-color: rgba(196, 207, 239, 0.2);
+        --bs-popover-header-bg: rgba(28, 40, 82, 0.99);
+        --bs-popover-header-color: #f4f6ff;
+        --bs-popover-body-color: #eef2ff;
+        --popover-bg: rgba(20, 30, 66, 0.99);
+        background-color: rgba(20, 30, 66, 0.99) !important;
+        border-color: rgba(196, 207, 239, 0.2) !important;
+        color: #eef2ff !important;
+
+        .popover-header {
+            background-color: rgba(28, 40, 82, 0.99) !important;
+            border-bottom-color: rgba(196, 207, 239, 0.16) !important;
+            color: #f4f6ff !important;
+        }
+
+        .popover-body {
+            color: #eef2ff !important;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        .fw-bold,
+        label {
+            color: #f4f6ff !important;
+        }
+
+        .text-muted,
+        small,
+        .smaller {
+            color: #b8c4e0 !important;
+        }
+    }
+
+    /* Tooltips (including Debug Mode '?' technical & statusbar tooltips) */
+    .o-tooltip,
+    .tooltip-inner {
+        --bs-tooltip-bg: rgba(18, 28, 62, 0.99);
+        --bs-tooltip-color: #eef2ff;
+        --tooltip-bg: rgba(18, 28, 62, 0.99);
+        --tooltip-color: #eef2ff;
+        background-color: rgba(18, 28, 62, 0.99) !important;
+        color: #eef2ff !important;
+    }
+
+    .o-tooltip {
+        .o-tooltip--string,
+        .o-tooltip--technical--title {
+            color: #f4f6ff !important;
+        }
+
+        .o-tooltip--technical,
+        .o-tooltip--technical li {
+            color: #d8e1f8 !important;
+        }
+
+        .o-tooltip--help {
+            background-color: rgba(24, 98, 130, 0.95) !important;
+            border-radius: 6px;
+            color: #f0faff !important;
+            padding: 4px 8px;
+        }
+
+        + .popover-arrow {
+            --bs-popover-bg: rgba(18, 28, 62, 0.99);
+            --popover-bg: rgba(18, 28, 62, 0.99);
+        }
+    }
+
+    /* Model Field Selector & Domain Selector (Custom Filters / Debug) */
+    .o_model_field_selector > .o_model_field_selector_value > .o_model_field_selector_chain_part {
+        background: rgba(45, 57, 103, 0.92) !important;
+        border-color: rgba(196, 207, 239, 0.2) !important;
+        color: #eef2ff !important;
+    }
+
+    .o_model_field_selector_popover {
+        background-color: rgba(20, 30, 66, 0.99) !important;
+        color: #eef2ff !important;
+
+        .o_model_field_selector_popover_item {
+            background: transparent !important;
+            color: #e2e8f9 !important;
+
+            button {
+                color: #e2e8f9 !important;
+            }
+
+            &.active button,
+            &:hover button {
+                background: rgba(139, 124, 240, 0.26) !important;
+                color: #fff !important;
+            }
+        }
+    }
+
+    .o-EmojiPicker {
+        background-color: rgba(20, 30, 66, 0.99) !important;
+        color: #eef2ff !important;
+    }
+
+    .o_notification {
+        .btn-close,
+        .o_notification_close {
+            color: #e6ebfb !important;
+            filter: invert(1) grayscale(100%) brightness(200%);
+            opacity: 0.85;
+        }
+    }
+
+    /* Graph View: keep Chart.js canvas on a crisp light card so axis ticks,
+     * labels and legend text remain 100% legible without distorting colors. */
+    .o_graph_renderer {
+        .o_graph_canvas_container {
+            background-color: rgba(248, 250, 255, 0.96) !important;
+            border: 1px solid rgba(196, 207, 239, 0.24);
+            border-radius: 16px;
+            margin: 8px;
+            padding: 14px;
+        }
+    }
+
+    /* Pivot View contrast */
+    .o_pivot {
+        table {
+            color: #e6ebfb !important;
+
+            th,
+            td,
+            .o_pivot_header_cell_closed,
+            .o_pivot_header_cell_opened,
+            .o_pivot_measure_row,
+            .o_pivot_cell_value {
+                border-color: rgba(196, 207, 239, 0.14) !important;
+                color: #e6ebfb !important;
+            }
+
+            .o_pivot_cell_value {
+                background-color: rgba(30, 42, 82, 0.86) !important;
+            }
+
+            .o_pivot_measure_row {
+                background-color: rgba(24, 35, 72, 0.92) !important;
+                color: #cfd8ef !important;
+            }
+        }
+    }
+
+    /* FullCalendar dark surfaces (all-day row, weekend/non-business hours) */
+    .o_calendar_renderer .o_calendar_widget {
+        .fc-theme-standard td,
+        .fc-theme-standard th,
+        .fc-scrollgrid,
+        .fc-daygrid-body,
+        .fc-daygrid-day,
+        .fc-timegrid-axis,
+        .fc-timegrid-slot,
+        .fc-col-header-cell {
+            background-color: rgba(22, 33, 72, 0.86) !important;
+            border-color: rgba(196, 207, 239, 0.14) !important;
+            color: #dfe6f8 !important;
+        }
+
+        .fc-col-header-cell-cushion,
+        .fc-timegrid-slot-label-cushion,
+        .fc-timegrid-axis-cushion,
+        .fc-daygrid-day-number {
+            color: #e6ebfb !important;
+        }
+
+        .fc-day-sat,
+        .fc-day-sun,
+        .fc-non-business,
+        .o_calendar_disabled {
+            background-color: rgba(13, 21, 50, 0.82) !important;
+        }
+
+        .fc-day-today {
+            background-color: rgba(139, 124, 240, 0.16) !important;
+        }
+    }
+
+    /* Editable list / form textareas & Chatter links */
+    .o_form_view textarea.o_input,
+    .o_list_renderer textarea.o_input {
+        color: #e8edfc !important;
+    }
+
+    .o_list_renderer .o_list_table thead th {
+        color: #d8e0f5 !important;
+    }
+
+    .o-mail-ActivityMenu {
+        .o-mail-ActivityGroup-count,
+        .text-muted,
+        button {
+            color: #cfd8ef !important;
+        }
+    }
+
+    /* Dashboard wrapper & control panel: remove white corners and prevent
+     * filter dropdowns from being clipped by the control panel container. */
+    .o_spreadsheet_dashboard_action {
+        background-color: transparent !important;
+
+        .o_control_panel {
+            position: relative !important;
+            z-index: 25 !important;
+        }
+
+        .o_control_panel_actions,
+        .o_control_panel_actions .o_filter_value_container {
+            max-height: none !important;
+            overflow: visible !important;
+        }
+    }
+
+    .o_control_panel:focus-within {
+        position: relative;
+        z-index: 25;
+    }
+
+    .dropdown-header {
+        background-color: transparent !important;
+        color: #aab5d1 !important;
+    }
+
     .dropdown-menu,
     .o_popover,
     .modal-content {
         background-color: rgba(27, 38, 77, 0.97);
         border-color: rgba(255, 255, 255, 0.12);
         color: #eef2ff;
+    }
+
+    .modal-content {
+        .modal-header,
+        .modal-footer,
+        hr,
+        .o-discuss-separator {
+            border-color: rgba(196, 207, 239, 0.14) !important;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        .h1,
+        .h2,
+        .h3,
+        .h4,
+        .h5,
+        .h6,
+        .modal-title {
+            color: #f4f6ff !important;
+        }
+
+        label,
+        p,
+        .form-label,
+        .form-check-label,
+        .text-dark,
+        .text-black,
+        .text-body {
+            color: #e2e8f9 !important;
+        }
+
+        .text-muted,
+        small,
+        .smaller {
+            color: #aab5d1 !important;
+        }
+
+        .btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+            opacity: 0.78;
+
+            &:hover,
+            &:focus {
+                opacity: 1;
+            }
+        }
+
+        .btn:not(.btn-primary):not(.btn-danger):not(.btn-success):not(.btn-warning):not(.btn-info):not(.btn-link):not(.btn-close) {
+            background-color: rgba(38, 50, 94, 0.86);
+            background-image: none !important;
+            border-color: rgba(196, 207, 239, 0.16);
+            box-shadow: none;
+            color: #e6ebfb;
+
+            &:hover,
+            &:focus-visible {
+                background-color: rgba(58, 70, 119, 0.92);
+                border-color: rgba(196, 207, 239, 0.28);
+                color: #fff;
+            }
+        }
+
+        .o-mail-DiscussNotificationSettings button.o-selected,
+        .btn.o-selected,
+        .btn.active:not(.btn-primary):not(.btn-danger):not(.btn-success) {
+            background-color: rgba(139, 124, 240, 0.3) !important;
+            background-image: none !important;
+            border-color: rgba(169, 151, 255, 0.55) !important;
+            color: #fff !important;
+
+            span,
+            div {
+                color: #fff !important;
+            }
+        }
+
+        .form-control,
+        .form-select,
+        .o_input {
+            background-color: rgba(9, 17, 45, 0.62) !important;
+            border-color: rgba(196, 207, 239, 0.18) !important;
+            color: #eef2ff !important;
+        }
     }
 
     .dropdown-item {
@@ -1724,6 +2757,210 @@ html[data-prism-theme="dark"] body {
         &:focus {
             background-color: rgba(139, 124, 240, 0.17);
             color: #fff;
+        }
+    }
+}
+
+/* Dark-mode overrides for Search Panels (including Spreadsheet Dashboards)
+ * and the Discuss app shell, which use light background classes and custom
+ * hover/active colors in Odoo 18. */
+html[data-prism-theme="dark"] .o_web_client {
+    .o_search_panel,
+    .o_spreadsheet_dashboard_search_panel,
+    .o_search_panel_sidebar {
+        background-color: rgba(22, 33, 72, 0.92) !important;
+        border-color: rgba(196, 207, 239, 0.14) !important;
+        color: #dce3f7 !important;
+
+        .o_search_panel_section_header,
+        .o_search_panel_section_header b,
+        header,
+        header b {
+            color: #f3f5ff !important;
+        }
+
+        .o_search_panel_category_value,
+        .o_search_panel_filter_value,
+        .list-group-item,
+        li {
+            background-color: transparent;
+            color: #dce3f7 !important;
+
+            .o_dashboard_name,
+            .o_search_panel_label_title,
+            span,
+            a {
+                color: inherit;
+            }
+
+            &:hover,
+            &:hover:not(.active),
+            &:focus-visible {
+                background-color: rgba(139, 124, 240, 0.22) !important;
+                border-radius: 10px;
+                color: #fff !important;
+
+                .o_dashboard_name,
+                .o_search_panel_label_title,
+                span,
+                a,
+                i {
+                    color: #fff !important;
+                }
+            }
+
+            &.active,
+            > header.active {
+                background-color: rgba(139, 124, 240, 0.34) !important;
+                border-radius: 10px;
+                color: #fff !important;
+
+                .o_dashboard_name,
+                .o_search_panel_label_title,
+                span,
+                a,
+                i {
+                    color: #fff !important;
+                }
+            }
+        }
+    }
+
+    .o-mail-Discuss {
+        background-color: rgba(19, 30, 66, 0.92) !important;
+        color: #dfe6f8 !important;
+
+        .o-mail-Discuss-core,
+        .o-mail-Discuss-threadContainerHeader,
+        .o-mail-Discuss-panelContainer,
+        .bg-view {
+            background-color: rgba(19, 30, 66, 0.92) !important;
+            border-color: rgba(196, 207, 239, 0.14) !important;
+            color: #dfe6f8 !important;
+        }
+
+        .o-mail-DiscussSidebar,
+        .o-mail-DiscussSidebar-top,
+        .o-mail-discussSidebarBgColor {
+            background-color: rgba(17, 27, 60, 0.96) !important;
+            border-color: rgba(196, 207, 239, 0.14) !important;
+            color: #dce3f7 !important;
+        }
+
+        .o-mail-DiscussSidebar-item,
+        .o-mail-Mailbox,
+        .o-mail-DiscussSidebarChannel,
+        .o-mail-DiscussSidebarChannel-subChannel {
+            background-color: transparent !important;
+            background-image: none !important;
+            border-color: transparent !important;
+            box-shadow: none !important;
+            color: #dce3f7 !important;
+
+            .o-mail-DiscussSidebarChannel-itemName,
+            .text-muted,
+            span,
+            div {
+                color: #c9d4ef !important;
+            }
+
+            .o-item-unread {
+                color: #f4f6ff !important;
+            }
+
+            &:hover,
+            &:focus-visible,
+            &.o-active {
+                background-color: rgba(139, 124, 240, 0.26) !important;
+                outline-color: rgba(169, 151, 255, 0.38) !important;
+                color: #fff !important;
+
+                .o-mail-DiscussSidebarChannel-itemName,
+                .text-muted,
+                span,
+                div,
+                i {
+                    color: #fff !important;
+                }
+            }
+        }
+
+        .o-mail-DiscussSidebarCategory-toggler {
+            background: transparent !important;
+            background-image: none !important;
+            border-color: transparent !important;
+            box-shadow: none !important;
+            color: #aab5d1 !important;
+
+            .text-muted,
+            span,
+            i {
+                color: #aab5d1 !important;
+            }
+
+            &:hover {
+                color: #f4f6ff !important;
+
+                .text-muted,
+                span,
+                i {
+                    color: #f4f6ff !important;
+                }
+            }
+        }
+
+        .o-mail-DiscussSidebarQuickSearchInput input {
+            background-color: rgba(8, 15, 42, 0.58) !important;
+            border: 1px solid rgba(196, 207, 239, 0.16) !important;
+            color: #eef2ff !important;
+
+            &::placeholder {
+                color: #8895b8 !important;
+            }
+        }
+
+        .o-mail-Discuss-header {
+            background-color: rgba(25, 36, 75, 0.95) !important;
+            border-color: rgba(196, 207, 239, 0.14) !important;
+            color: #eef2ff !important;
+
+            .o-mail-Discuss-threadName,
+            .o-mail-Discuss-threadName input,
+            .text-dark {
+                background: transparent !important;
+                color: #f4f6ff !important;
+            }
+
+            .o-mail-Discuss-threadDescription,
+            .text-muted {
+                color: #aab5d1 !important;
+            }
+
+            .o-mail-Discuss-headerActionsGroup {
+                background-color: rgba(40, 52, 96, 0.88) !important;
+                border-color: rgba(196, 207, 239, 0.16) !important;
+            }
+
+            .o-mail-Discuss-headerActions button {
+                background-color: transparent !important;
+                background-image: none !important;
+                border-color: transparent !important;
+                box-shadow: none !important;
+                color: #dce3f7 !important;
+
+                &:hover,
+                &.o-isActive {
+                    background-color: rgba(139, 124, 240, 0.28) !important;
+                    color: #fff !important;
+                }
+            }
+        }
+
+        .o-mail-Composer-input,
+        textarea.o-mail-Composer-input {
+            background-color: rgba(9, 17, 45, 0.56) !important;
+            border-color: rgba(196, 207, 239, 0.16) !important;
+            color: #eef2ff !important;
         }
     }
 }
@@ -2005,6 +3242,94 @@ html[data-prism-theme="dark"] body .o_search_bar_menu {
     .text-favourite {
         color: #ffd65a !important;
     }
+}
+
+/* Overlay safety layer.
+ * Odoo mounts navigation menus, field autocompletes and several popovers in
+ * different containers.  Keep all of them above editable list rows, give long
+ * menus a real scroll area, and avoid translucent content showing through. */
+body .o-overlay-container .dropdown-menu,
+body .o-overlay-container .o_popover,
+body .o-autocomplete--dropdown-menu,
+body .ui-autocomplete {
+    max-height: 70vh !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    z-index: 1080 !important;
+}
+
+body .o-autocomplete--dropdown-menu,
+body .ui-autocomplete {
+    isolation: isolate;
+}
+
+html[data-prism-theme="light"] body .o-overlay-container .dropdown-menu,
+html[data-prism-theme="light"] body .o-overlay-container .o_popover,
+html[data-prism-theme="light"] body .o-autocomplete--dropdown-menu,
+html[data-prism-theme="light"] body .ui-autocomplete,
+html:not([data-prism-theme="dark"]) body .o-overlay-container .dropdown-menu,
+html:not([data-prism-theme="dark"]) body .o-overlay-container .o_popover,
+html:not([data-prism-theme="dark"]) body .o-autocomplete--dropdown-menu,
+html:not([data-prism-theme="dark"]) body .ui-autocomplete {
+    background: rgba(255, 255, 255, 0.98) !important;
+    border-color: rgba(86, 94, 140, 0.18) !important;
+    box-shadow: 0 20px 52px rgba(31, 38, 73, 0.2) !important;
+    color: #26304a !important;
+}
+
+html[data-prism-theme="light"] body .o-autocomplete--dropdown-menu .dropdown-item,
+html[data-prism-theme="light"] body .ui-autocomplete .dropdown-item,
+html:not([data-prism-theme="dark"]) body .o-autocomplete--dropdown-menu .dropdown-item,
+html:not([data-prism-theme="dark"]) body .ui-autocomplete .dropdown-item {
+    color: #35415d !important;
+}
+
+html[data-prism-theme="dark"] body .o-overlay-container .dropdown-menu,
+html[data-prism-theme="dark"] body .o-overlay-container .o_popover,
+html[data-prism-theme="dark"] body .o-autocomplete--dropdown-menu,
+html[data-prism-theme="dark"] body .ui-autocomplete {
+    background: rgba(27, 38, 77, 0.985) !important;
+    border-color: rgba(205, 215, 244, 0.16) !important;
+    box-shadow: 0 24px 60px rgba(2, 7, 27, 0.52) !important;
+    color: #eef2ff !important;
+}
+
+html[data-prism-theme="dark"] body .o-autocomplete--dropdown-menu .dropdown-item,
+html[data-prism-theme="dark"] body .ui-autocomplete .dropdown-item {
+    color: #e1e7f8 !important;
+}
+
+.o_web_client .o_spreadsheet_dashboard_action {
+    background-color: transparent !important;
+
+    .o_control_panel {
+        position: relative !important;
+        z-index: 25 !important;
+    }
+
+    .o_control_panel_actions,
+    .o_control_panel_actions .o_filter_value_container {
+        max-height: none !important;
+        overflow: visible !important;
+    }
+}
+
+.o_web_client .o_control_panel:focus-within {
+    position: relative;
+    z-index: 25;
+}
+
+.o_web_client .o_list_table tbody > tr:focus-within {
+    position: relative;
+    z-index: 4;
+}
+
+.o_web_client .o_list_table tbody > tr:focus-within > th,
+.o_web_client .o_list_table tbody > tr:focus-within > td,
+.o_web_client .o_list_table tbody > tr:focus-within > .o_data_cell {
+    overflow: visible !important;
 }
 
 @media (max-width: 991.98px) {

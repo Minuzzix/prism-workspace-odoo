@@ -1,6 +1,6 @@
 # Prism Workspace
 
-Prism Workspace is a responsive application launcher and visual workspace for the Odoo 18 backend. It provides fast application search, recent-app access, profile actions, and light, dark, or system-aware appearance modes.
+Prism Workspace is a responsive application launcher and visual workspace for the Odoo 18 backend. It redesigns the web-client shell while preserving Odoo's business logic, records, access rights, and standard workflows.
 
 ## Features
 
@@ -9,6 +9,7 @@ Prism Workspace is a responsive application launcher and visual workspace for th
 - Per-user recent application list stored locally in the browser
 - Light, dark, and system-aware themes
 - Odoo user-menu integration for profile and account actions
+- Consistent styling for common backend views, controls, menus, and dialogs
 - Accessible controls, keyboard navigation, and reduced-motion support
 - No external services, analytics, tracking, or runtime downloads
 
@@ -44,6 +45,20 @@ Command-line installation:
 ```
 
 Restart the Odoo service and clear stale browser assets after upgrading.
+
+## Usage
+
+- Open the workspace from the grid button in the Odoo navigation bar.
+- Search for an application or select one of the recent applications.
+- Press `Ctrl/Cmd + K` to focus application search.
+- Press `Esc` or use **Close** to leave the workspace.
+- Use **Theme** to choose Light, Dark, or System mode.
+
+Appearance and recent-app preferences are saved in the current browser for the signed-in user.
+
+## Troubleshooting
+
+If an earlier interface remains visible after installation or upgrade, restart Odoo, update the module, and perform a hard browser refresh. If another backend theme is installed, disable it temporarily to identify overlapping global styles.
 
 ## Security and privacy
 

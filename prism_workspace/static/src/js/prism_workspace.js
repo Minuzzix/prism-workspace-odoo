@@ -6,6 +6,11 @@ import { user } from "@web/core/user";
 import { useBus, useService } from "@web/core/utils/hooks";
 import { Component, onMounted, onWillUnmount, useRef, useState } from "@odoo/owl";
 
+const INITIAL_BOOT_PATH = window.location.pathname.replace(/\/+$/, "");
+const INITIAL_BOOT_HASH = (window.location.hash || "").replace(/^#/, "");
+const IS_BARE_ODOO_HOME_BOOT =
+    (INITIAL_BOOT_PATH === "/odoo" || INITIAL_BOOT_PATH === "/web") && !INITIAL_BOOT_HASH;
+
 const ACCENTS = [
     ["#f28ca6", "#b75178"],
     ["#9b8cff", "#6654d9"],
@@ -35,19 +40,30 @@ export class PrismWorkspace extends Component {
             recentAppIds: this.loadRecentAppIds(),
             themeMode: this.loadThemeMode(),
         });
+        this.isInitialLauncherBoot = false;
         this.boundKeydown = this.onGlobalKeydown.bind(this);
         this.boundSystemThemeChange = this.onSystemThemeChange.bind(this);
         this.systemThemeQuery.addEventListener("change", this.boundSystemThemeChange);
         this.applyTheme();
         onMounted(() => {
-            // Let the initial action finish mounting, then place the launcher above it.
-            this.initialOpenTimer = browser.setTimeout(() => this.open(), 100);
+            if (IS_BARE_ODOO_HOME_BOOT) {
+                // Keep the launcher open and URL on /odoo across Odoo's initial default-action boot.
+                this.isInitialLauncherBoot = true;
+                this.open();
+                this.initialBootGuardTimer = browser.setTimeout(() => {
+                    this.isInitialLauncherBoot = false;
+                    if (this.state.isOpen) {
+                        this.showLauncherRoute();
+                    }
+                }, 1500);
+            }
         });
         useBus(this.env.bus, "PRISM_WORKSPACE:OPEN", this.open);
-        useBus(this.env.bus, "ACTION_MANAGER:UPDATE", this.close);
+        useBus(this.env.bus, "ACTION_MANAGER:UPDATE", this.onActionManagerUpdate);
         useBus(this.env.bus, "MENUS:APP-CHANGED", this.recordCurrentApp);
         onWillUnmount(() => {
-            browser.clearTimeout(this.initialOpenTimer);
+            browser.clearTimeout(this.initialBootGuardTimer);
+            browser.clearTimeout(this.launcherRouteSyncTimer);
             document.removeEventListener("keydown", this.boundKeydown);
             this.systemThemeQuery.removeEventListener("change", this.boundSystemThemeChange);
         });
@@ -182,6 +198,23 @@ export class PrismWorkspace extends Component {
         this.rememberApp(this.menuService.getCurrentApp());
     }
 
+    onActionManagerUpdate() {
+        if (this.isInitialLauncherBoot) {
+            if (this.state.isOpen) {
+                // Keep the URL on /odoo instead of Odoo's default home action (/odoo/discuss).
+                this.showLauncherRoute();
+                browser.clearTimeout(this.launcherRouteSyncTimer);
+                this.launcherRouteSyncTimer = browser.setTimeout(() => {
+                    if (this.state.isOpen) {
+                        this.showLauncherRoute();
+                    }
+                }, 150);
+            }
+            return;
+        }
+        this.close(false);
+    }
+
     open() {
         this.recordCurrentApp();
         this.state.isThemePanelOpen = false;
@@ -197,6 +230,9 @@ export class PrismWorkspace extends Component {
         if (!this.state.isOpen) {
             return;
         }
+        this.isInitialLauncherBoot = false;
+        browser.clearTimeout(this.initialBootGuardTimer);
+        browser.clearTimeout(this.launcherRouteSyncTimer);
         this.state.isOpen = false;
         this.state.isThemePanelOpen = false;
         this.state.isProfileMenuOpen = false;
@@ -209,7 +245,8 @@ export class PrismWorkspace extends Component {
     }
 
     showLauncherRoute() {
-        if (browser.location.pathname !== "/odoo") {
+        const currentPath = browser.location.pathname.replace(/\/+$/, "");
+        if (currentPath !== "/odoo" && currentPath !== "/web") {
             this.launcherReturnUrl = browser.location.href;
         }
         const launcherUrl = new URL(browser.location.href);

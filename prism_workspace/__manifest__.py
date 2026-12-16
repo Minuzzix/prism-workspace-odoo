@@ -5,7 +5,7 @@
 Prism Workspace provides a responsive application launcher, recent-app access,
 and light, dark, and system-aware appearance modes for the Odoo 18 backend.
 """,
-    "version": "18.0.1.0.2",
+    "version": "18.0.1.0.3",
     "category": "Productivity",
     "author": "Minus",
     "maintainer": "Minus",
@@ -26,10 +26,10 @@ and light, dark, and system-aware appearance modes for the Odoo 18 backend.
         ],
     },
     "images": [
+        "static/description/cover.png",
         "static/description/launcher_light_screenshot.png",
         "static/description/launcher_dark.png",
         "static/description/launcher_mobile_iphone.png",
-        "static/description/cover.png",
     ],
     "application": True,
     "installable": True,
